@@ -1,0 +1,42 @@
+{% extends 'admin/admin index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="">
+  <table class="table text-white">
+    <tr>
+      <th width="31" height="85" scope="row">Sno</th>
+      {#   <td width="46">Name</td>#}
+      <td width="71">Station Name</td>
+      <td width="71">Station Number</td>
+      <td width="79">Location</td>
+      <td width="63">Phone</td>
+      <td width="54">country</td>
+      <td width="71">available slot</td>
+      <td width="52">&nbsp;</td>
+    </tr>
+       {% for i in data %}
+    <tr>
+      <th> height="79" scope="row">&nbsp;{{ forloop.counter }}</th>
+      <td> {{ i.Stationname }}&nbsp;</td>
+       <td> {{ i.Stationnumber }}&nbsp;</td>
+        {# <td>&nbsp;</td> #}
+      <td><a href="#">Track</a></td>
+      <td> {{ i.phonenumber }}&nbsp;</td>
+      <td>&nbsp;{{ i.Country }}&nbsp;</td>
+      <td>&nbsp;{{ i.chargeslotavailable }}&nbsp;</td>
+      <td><p><a href="#">Approve</a></p>
+      <p><a href="#">Reject</a></p></td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+</html>
+{% endblock %}

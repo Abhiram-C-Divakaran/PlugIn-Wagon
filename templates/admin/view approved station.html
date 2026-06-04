@@ -1,0 +1,37 @@
+{% extends 'admin/admin index.html' %}
+{% block body %}
+    <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<table class="table text-white">
+  <tr>
+    <th width="92" height="59" scope="col">Station Name</th>
+    <th width="119" scope="col">Station Number</th>
+    <th width="106" scope="col">Location</th>
+    <td width="63">Phone</td>
+      <td width="63">Country</td>
+      <td width="65">Charge Slot Available</td>
+      <td width="54">Email</td>
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td>{{ i.Stationname }}&nbsp;</td>
+    <td>{{ i.Stationnumber }}&nbsp;</td>
+    <td><a href="https://www.google.com/maps/?q={{ i.Longitude }},{{ i.Latitude }}" class="btn btn-primary py-2 px-3">Track</a></td>
+    <td>{{ i.phonenumber }}</td>
+    <td>{{ i.Country }}</td>
+    <td>{{ i.chargeslotavailable }}</td>
+    <td>{{ i.Email }}</td>
+{#    <td><p><a href="/evstation_approve/{{ i.LOGIN.id }}">Approve</a></p>#}
+{#    <p><a href="/evstation_reject/{{ i.LOGIN.id }}">Reject</a></p></td>#}
+     </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+{% endblock %}

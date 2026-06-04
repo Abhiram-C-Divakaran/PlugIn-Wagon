@@ -1,0 +1,38 @@
+{% extends 'Staff/staffindex.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form action="" method="get">
+<table width="944" height="284" border="1" cellpadding="10" cellspacing="10" class="table table-dark">
+  <tr>
+    <th width="91" scope="col">Sno</th>
+    <th width="126" scope="col">Name</th>
+    <th width="144" scope="col">Phone</th>
+    <th width="105" scope="col">Amount</th>
+{#    <th width="131" scope="col">Slot</th>#}
+    <th width="143" scope="col">&nbsp;</th>
+
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td height="79" scope="row">&nbsp;{{ forloop.counter }}</td>
+    <td>{{ i.STAFFID.Staffname }}</td>
+    <td>{{ i.STAFFID.Phonenumber }}</td>
+    <td>&nbsp;{{ i.REQUESTID.amount }}</td>
+{#    <td>&nbsp;{{ i.REQUEST.SLOT }}</td>#}
+    <td><p><a href="/update_start_time/{{ i.REQUESTID.id }}">Update as Start</a></p>
+    <p><a href="/update_finish_time/{{ i.REQUESTID.id }}">Update as Finish</a></p></td>
+  </tr>
+     {% endfor %}
+</table>
+
+</form>
+</body>
+</html>
+{% endblock %}

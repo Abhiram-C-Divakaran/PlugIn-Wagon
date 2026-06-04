@@ -1,0 +1,34 @@
+{% extends 'Station/Station index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+<body>
+<form id="form1" name="form1" method="post" action="">
+<table class="table text-white">
+  <tr>
+    <th width="16" height="68" scope="col">#</th>
+    <th width="84" scope="col">User Info</th>
+    <th width="50" scope="col">Time</th>
+    <th width="80" scope="col">Voltage</th>
+    <th width="85" scope="col">Amount</th>
+    <th width="91" scope="col">Payement</th>
+  </tr>
+    {% for i in data %}
+  <tr><td height="103">&nbsp;{{ forloop.counter }}</td>
+    <td>{{ i.USER.username }}&nbsp;</td>
+    <td>{{ i. }}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+{% endfor %}
+</form>
+</body>
+</html>
+{% endblock %}

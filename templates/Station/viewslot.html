@@ -1,0 +1,37 @@
+{% extends 'Station/Station index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+<body>
+<form action="" method="post">
+<table class="table text-white">
+  <tr>
+    <th width="36" height="100" scope="col">Sno</th>
+    <th width="64" scope="col">Date</th>
+    <th width="53" scope="col">From</th>
+    <th width="82" scope="col">To</th>
+    <th width="98" scope="col">No of Slots</th>
+    <th width="108" scope="col">&nbsp;</th>
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td height="103">&nbsp;{{ forloop.counter }}</td>
+    <td>&nbsp;{{ i.Date }}</td>
+    <td>&nbsp;{{ i.From }}</td>
+    <td>&nbsp;{{ i.To }}</td>
+    <td>&nbsp;{{ i.NoofSlots }}</td>
+    <td><p><a href="/editslot/{{ i.id }}#aaa" class="btn btn-primary py-2 px-3">Edit</a></p>
+      <p><a href="/removeslot/{{ i.id }}" class="btn btn-primary py-2 px-3">Remove</a></p>
+      <p><a href="/viewbooking" class="btn btn-primary py-2 px-3">View Bookings</a></p></td>
+  </tr>
+    {% endfor %}
+</table>
+
+</form>
+</body>
+</html>
+{% endblock %}

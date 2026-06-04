@@ -1,0 +1,36 @@
+{% extends 'Station/Station index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+<body>
+<form action="" method="get">
+<table class="table text-white">
+  <tr>
+    <th width="31" scope="col">Sno</th>
+    <th width="33" scope="col">Slot</th>
+    <th width="49" scope="col">Date</th>
+    <th width="54" scope="col">Payement</th>
+    <th width="66" scope="col">Amount</th>
+    <th width="80" scope="col">User Details</th>
+    <th width="66" scope="col">&nbsp;</th>
+  </tr>
+     {% for i in data %}
+  <tr><td height="103">&nbsp;{{ forloop.counter }}</td>
+    <td>&nbsp;{{ i.SLOT.id }}&nbsp;</td>
+    <td>&nbsp;{{ i.date }}&nbsp;</td>
+    <td>{{ i.payementoption }}&nbsp;</td>
+    <td>&nbsp;{{ i.amount }}&nbsp;</td>
+    <td>&nbsp;{{ i.USER.username }} <br> &nbsp;{{ i.USER.Email }} <br> &nbsp;{{ i.USER.place }} <br> &nbsp;{{ i.USER.post }} <br> &nbsp;{{ i.USER.pin }}<br> &nbsp;{{ i.USER.gender }} <br> &nbsp;{{ i.USER.dateofbirth }} <br> &nbsp;{{ i.USER.phonenumber }} <br> &nbsp;{{ i.USER.country }}</td>
+    <td><p><a href="/view_user_request_approve/{{ i.id }}" class="btn btn-primary py-2 px-3">Approve</a></p>
+      <p><a href="/view_user_request_reject/{{ i.id }}" class="btn btn-primary py-2 px-3">Reject</a></p></td>
+  </tr>
+     {% endfor %}
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

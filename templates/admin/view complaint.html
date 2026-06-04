@@ -1,0 +1,41 @@
+{% extends 'admin/admin index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="">
+  <table class="table text-white">
+    <tr>
+      <th width="40" scope="row">Sno</th>
+      <td width="40">Complaint</td>
+      <td width="40">Date</td>
+      <td width="40">Reply</td>
+      <td width="40">Replydate</td>
+      <td width="89">User Name</td>
+    </tr>
+      {% for i in data %}
+    <tr>
+      <th height="79" scope="row">&nbsp;{{ forloop.counter }}</th>
+{#      <th scope="row">&nbsp;</th>#}
+      <td>{{ i.complaint }}&nbsp;</td>
+      <td>{{ i.complaintdate }}&nbsp;</td>
+        {% if i.Reply == 'pending' %}
+          <td colspan="2"><a href="/Addreply/{{ i.id }}">Reply</a></td>
+        {% else %}
+      <td>{{ i.Reply }}&nbsp;</td>
+      <td>{{ i.Replydate }}&nbsp;</td>
+        {% endif %}
+      <td>{{ i.USER.username}}&nbsp;</td>
+
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+</html>
+{% endblock %}

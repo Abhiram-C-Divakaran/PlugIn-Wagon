@@ -1,0 +1,40 @@
+{% extends 'Station/Station index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+<body>
+<form action="" method="post">
+<table class="table text-white">
+  <tr>
+      <th width="156" scope="col"><center>Choose Date</center></th>
+    <th width="126" scope="col"><label for="textfield"></label>
+      <input type="date" name="textfield" id="textfield" /></th>
+    <th class="py-2 justify-content-center"><input type="submit" class="btn btn-primary py2 w-30" name="button" id="button" value="Search" /></th>
+  </tr>
+</table><br />
+
+ <table class="table text-white">
+  <tr>
+    <th width="86" scope="col">Sno</th>
+    <th width="213" scope="col">Date</th>
+    <th width="207" scope="col">Amount</th>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="2"><p><center>Total</center></p></td>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+
+</form>
+</body>
+</html>
+{% endblock %}
